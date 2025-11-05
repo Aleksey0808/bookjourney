@@ -18,7 +18,7 @@ const { width } = Dimensions.get('window');
 const SettingsScreen = ({ navigation }) => {
 
   const handleTermsPress = () => {
-      Linking.openURL('https://coinpeak.click/neptunelegendslibrary-policy');
+      Linking.openURL('https://coinpeak.click/neptunelegendslibrary-policy'); 
     };
 
   return (

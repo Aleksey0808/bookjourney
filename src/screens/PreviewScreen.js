@@ -9,7 +9,7 @@ import {
   Image,
   ActivityIndicator
 } from 'react-native';
-// import * as Updates from "expo-updates";
+import * as Updates from "expo-updates";
 import * as Progress from 'react-native-progress';
 import LinearGradient from 'react-native-linear-gradient';
 
@@ -30,17 +30,17 @@ const PreviewScreen = ({ navigation }) => {
     return () => clearInterval(interval); 
   }, []);
   
-  // async function updatetext() {
-  //   const res = await Updates.checkForUpdateAsync();
-  //   if (res.isAvailable) {
-  //     await Updates.fetchUpdateAsync();
-  //     await Updates.reloadAsync();
-  //   }
-  // }
+  async function updatetext() {
+    const res = await Updates.checkForUpdateAsync();
+    if (res.isAvailable) {
+      await Updates.fetchUpdateAsync();
+      await Updates.reloadAsync();
+    }
+  }
 
-  // useEffect(() => {
-  //   updatetext();
-  // }, []);
+  useEffect(() => {
+    updatetext();
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {

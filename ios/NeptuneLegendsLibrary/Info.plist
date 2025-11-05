@@ -19,7 +19,7 @@
     <key>CFBundlePackageType</key>
     <string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.0.0</string>
+    <string>1.0.1</string>
     <key>CFBundleSignature</key>
     <string>????</string>
     <key>CFBundleURLTypes</key>
@@ -46,9 +46,7 @@
       <true/>
     </dict>
     <key>NSCameraUsageDescription</key>
-    <string>This app requires access to the camera to be used inside WebView.</string>
-    <key>NSMicrophoneUsageDescription</key>
-    <string>This app requires access to the microphone for audio/video usage inside WebView.</string>
+    <string>This app requires access to your camera to take photos.</string>
     <key>NSPhotoLibraryAddUsageDescription</key>
     <string>This app requires permission to save images to your photo library.</string>
     <key>NSPhotoLibraryUsageDescription</key>
@@ -73,6 +71,10 @@
         <key>SKAdNetworkIdentifier</key>
         <string>eqhxz8m8av.skadnetwork</string>
       </dict>
+    </array>
+    <key>UIBackgroundModes</key>
+    <array>
+      <string>remote-notification</string>
     </array>
     <key>UILaunchStoryboardName</key>
     <string>SplashScreen</string>

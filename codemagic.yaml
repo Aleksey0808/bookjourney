@@ -57,14 +57,14 @@ workflows:
             echo "❌ main.jsbundle not found!"
             exit 1
           fi
-      # - name: Copy entitlements files
-      #   script: |
-      #     echo "Copying entitlements files..."
-      #     cp NeptuneLegendsLibrary.entitlements ios/NeptuneLegendsLibrary/NeptuneLegendsLibrary.entitlements
-      #     cp OneSignalNotificationServiceExtension.entitlements ios/OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements
-      #     echo "Copied entitlements files:"
-      #     ls -l ios/NeptuneLegendsLibrary/NeptuneLegendsLibrary.entitlements
-      #     ls -l ios/OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements
+      - name: Copy entitlements files
+        script: |
+          echo "Copying entitlements files..."
+          cp NeptuneLegendsLibrary.entitlements ios/NeptuneLegendsLibrary/NeptuneLegendsLibrary.entitlements
+          cp OneSignalNotificationServiceExtension.entitlements ios/OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements
+          echo "Copied entitlements files:"
+          ls -l ios/NeptuneLegendsLibrary/NeptuneLegendsLibrary.entitlements
+          ls -l ios/OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements
       - name: Set Info.plist values
         script: | 
           PLIST=$CM_BUILD_DIR/$XCODE_SCHEME/Info.plist

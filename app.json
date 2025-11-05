@@ -1,9 +1,9 @@
 {
   "expo": {
-    "name": "Neptune Legends Library",  
+    "name": "Neptune Legends Library",
     "slug": "neptunelegendslibrary",
     "scheme": "neptunelegendslibrary",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "default",
     "icon": "./assets/logoIos.png",
     "userInterfaceStyle": "light",
@@ -15,11 +15,11 @@
     },
     "ios": {
       "supportsTablet": false,
+      "googleServicesFile": "./app/GoogleService-Info.plist",
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "This app requires access to your photo library to upload and display images.",
         "NSPhotoLibraryAddUsageDescription": "This app requires permission to save images to your photo library.",
-        "NSCameraUsageDescription": "This app requires access to the camera to be used inside WebView.",
-        "NSMicrophoneUsageDescription": "This app requires access to the microphone for audio/video usage inside WebView.",
+        "NSCameraUsageDescription": "This app requires access to your camera to take photos.",
         "UIUserNotificationSettings": true,
         "SKAdNetworkItems": [
           {
@@ -53,12 +53,19 @@
         "android.permission.CAMERA",
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
-      ]
+      ],
+      "googleServicesFile": "./app/google-services.json"
     },
     "web": {
       "favicon": "./assets/logoIos.png"
     },
     "plugins": [
+      [
+        "onesignal-expo-plugin",
+        {
+          "mode": "production"
+        }
+      ],
       [
         "expo-build-properties",
         {
@@ -70,10 +77,21 @@
           },
           "android": {
             "enableProguardInReleaseBuilds": true,
+            "extraGradlePlugins": {
+              "com.google.gms.google-services": "4.4.2"
+            },
+            "extraAppGradlePlugins": [
+              "com.google.gms.google-services"
+            ],
+            "extraDependencies": [
+              "implementation platform('com.google.firebase:firebase-bom:33.3.0')",
+              "implementation 'com.google.firebase:firebase-analytics'"
+            ],
             "enableMinifyInReleaseBuilds": true
           }
         }
-      ]
+      ],
+      "react-native-appsflyer"
     ],
     "extra": {
       "eas": {
@@ -81,7 +99,17 @@
         "build": {
           "experimental": {
             "ios": {
-              "appExtensions": []
+              "appExtensions": [
+                {
+                  "targetName": "OneSignalNotificationServiceExtension",
+                  "bundleIdentifier": "com.neeptunelegenslibrarry.OneSignalNotificationServiceExtension",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.neeptunelegenslibrarry.onesignal"
+                    ]
+                  }
+                }
+              ]
             }
           }
         }

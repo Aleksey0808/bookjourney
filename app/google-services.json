@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "473863414857",
-    "project_id": "bookjourney-3bc36",
-    "storage_bucket": "bookjourney-3bc36.firebasestorage.app"
+    "project_number": "53566879721",
+    "project_id": "neptune-legends-library",
+    "storage_bucket": "neptune-legends-library.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:473863414857:android:c93973abbcdb34013a0b98",
+        "mobilesdk_app_id": "1:53566879721:android:d66a317a9e9aeee762bd78",
         "android_client_info": {
-          "package_name": "com.boookjouurneey"
+          "package_name": "com.bboookjjjouurneeeyyy"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAdULIvPGBDqrzoFVKIPj4GQvYuStSYOrY"
+          "current_key": "AIzaSyBMCahIBt5BuG-7w6zP3LmsT750F9pRykg"
         }
       ],
       "services": {
